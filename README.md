@@ -1,4 +1,4 @@
-# 3D Print Threads (Fusion XML)
+# 3D Print Threads (XML)
 
 <p align="center">
   <a href="https://github.com/kawah24/3D-Print-Threads-SolidCraft/releases/latest">
@@ -21,7 +21,7 @@
   </a>
 </p>
 
-**3D Print Threads (Fusion XML)** is a SolidCraft plugin by [kawah24](https://github.com/kawah24) that makes **printable threads** from the two Fusion 360 custom-thread tables:
+**3D Print Threads (XML)** is a SolidCraft plugin by [kawah24](https://github.com/kawah24) that makes **printable threads** from two custom thread tables in XML:
 
 - `Custom Threads 3D 6-40mm.xml` (thread family **3D printing 6-40mm**)
 - `Custom Threads 3D 40-100mm.xml` (thread family **3D printing 40-100mm**)
@@ -152,7 +152,7 @@ If the hole was **chamfered (countersunk) before threading**, the thread runs **
 - The plugin does not use SolidCraft's native Thread feature; the thread is real cut geometry built from the XML profile.
 - Walls: the nut needs at least 1 mm of wall at the flats (hex) or outside diameter (round); a smaller value is refused with a message naming the minimum.
 - There is no separate tolerance adjustment beyond the two XML clearance classes. The diameters are exactly the XML values.
-- The Fusion XML files themselves are not read at run time; the table was generated into the plugin from them (`tools/gen_table.py`).
+- The XML files themselves are not read at run time; the table was generated into the plugin from them (`tools/gen_table.py`).
 
 ## Build from source
 

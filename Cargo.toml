@@ -3,7 +3,7 @@ name = "solidcraft-3d-print-threads"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-description = "Threaded rods and nuts from the 3D-printing thread tables (Fusion 360 custom thread XML)"
+description = "Threaded rods and nuts from the 3D-printing thread tables (custom thread XML)"
 publish = false
 
 [lib]

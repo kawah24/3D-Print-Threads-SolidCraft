@@ -1,9 +1,9 @@
 {
   "id": "solidcraft-3d-print-threads",
-  "name": "3D Print Threads (Fusion XML)",
-  "version": "0.5.1",
+  "name": "3D Print Threads (XML)",
+  "version": "0.5.2",
   "min_host_version": "0.51.2",
-  "description": "3D-print threads from the Fusion 360 XML tables '3D printing 6-40mm' and '40-100mm' (M6 to M100, pitch 1.0 to 3.0 mm, Clearance:0,2 and Clearance:0,4): new threaded rods and hex/round nuts, and threads cut into existing shafts and holes.",
+  "description": "3D-print threads from the thread XML tables '3D printing 6-40mm' and '40-100mm' (M6 to M100, pitch 1.0 to 3.0 mm, Clearance:0,2 and Clearance:0,4): new threaded rods and hex/round nuts, and threads cut into existing shafts and holes.",
   "capabilities": [
     "commands@0.1"
   ],
@@ -13,7 +13,7 @@
       {
         "name": "rod",
         "title": "Threaded Rod",
-        "description": "A new external-threaded rod using the exact major, pitch and minor diameters of the Fusion XML tables.",
+        "description": "A new external-threaded rod using the exact major, pitch and minor diameters of the thread XML tables.",
         "effect": "edit",
         "slots": [
           {
@@ -50,7 +50,7 @@
               "type": "string",
               "title": "Pitch",
               "default": "1.5",
-              "description": "Distance from one turn to the next. The Fusion tables list 1.0, 1.5, 2.0, 2.5 and 3.0 mm for every size.",
+              "description": "Distance from one turn to the next. The thread tables list 1.0, 1.5, 2.0, 2.5 and 3.0 mm for every size.",
               "oneOf": [
                 {
                   "const": "1.0",
@@ -133,7 +133,7 @@
       {
         "name": "nut",
         "title": "Hex or Round Nut",
-        "description": "A new hex or round nut with an internal thread using the exact diameters of the Fusion XML tables.",
+        "description": "A new hex or round nut with an internal thread using the exact diameters of the thread XML tables.",
         "effect": "edit",
         "slots": [
           {
@@ -170,7 +170,7 @@
               "type": "string",
               "title": "Pitch",
               "default": "1.5",
-              "description": "Distance from one turn to the next. The Fusion tables list 1.0, 1.5, 2.0, 2.5 and 3.0 mm for every size.",
+              "description": "Distance from one turn to the next. The thread tables list 1.0, 1.5, 2.0, 2.5 and 3.0 mm for every size.",
               "oneOf": [
                 {
                   "const": "1.0",
@@ -291,7 +291,7 @@
       {
         "name": "shaft",
         "title": "Thread Existing Shaft",
-        "description": "Cuts an external thread from the Fusion XML tables into an existing round shaft: pick the shaft's cylindrical face. A chamfer cone at an end of the face is threaded through automatically.",
+        "description": "Cuts an external thread from the thread XML tables into an existing round shaft: pick the shaft's cylindrical face. A chamfer cone at an end of the face is threaded through automatically.",
         "effect": "edit",
         "slots": [
           {
@@ -342,7 +342,7 @@
               "type": "string",
               "title": "Pitch",
               "default": "1.5",
-              "description": "Distance from one turn to the next. The Fusion tables list 1.0, 1.5, 2.0, 2.5 and 3.0 mm for every size.",
+              "description": "Distance from one turn to the next. The thread tables list 1.0, 1.5, 2.0, 2.5 and 3.0 mm for every size.",
               "oneOf": [
                 {
                   "const": "1.0",
@@ -421,7 +421,7 @@
       {
         "name": "hole",
         "title": "Thread Existing Hole",
-        "description": "Cuts an internal thread from the Fusion XML tables into an existing round hole: pick its cylindrical wall. The hole is reamed or filled to the minor diameter, then threaded; an end chamfer cone is filled and threaded through to the mouth.",
+        "description": "Cuts an internal thread from the thread XML tables into an existing round hole: pick its cylindrical wall. The hole is reamed or filled to the minor diameter, then threaded; an end chamfer cone is filled and threaded through to the mouth.",
         "effect": "edit",
         "slots": [
           {
@@ -472,7 +472,7 @@
               "type": "string",
               "title": "Pitch",
               "default": "1.5",
-              "description": "Distance from one turn to the next. The Fusion tables list 1.0, 1.5, 2.0, 2.5 and 3.0 mm for every size.",
+              "description": "Distance from one turn to the next. The thread tables list 1.0, 1.5, 2.0, 2.5 and 3.0 mm for every size.",
               "oneOf": [
                 {
                   "const": "1.0",

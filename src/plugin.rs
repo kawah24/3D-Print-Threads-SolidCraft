@@ -185,7 +185,7 @@ fn resolve_thread(params: &Value) -> Result<ThreadChoice, PluginError> {
     if !(thread_table::MIN_SIZE as f64..=thread_table::MAX_SIZE as f64).contains(&diameter) {
         return Err(invalid(
             "diameter",
-            "must be from 6 to 100 mm (the two Fusion tables cover M6 to M100)",
+            "must be from 6 to 100 mm (the thread tables cover M6 to M100)",
         ));
     }
     let size = diameter.round() as u32;

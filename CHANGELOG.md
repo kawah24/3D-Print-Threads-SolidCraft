@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.2
+
+- Renamed the plugin to **3D Print Threads (XML)**; the README, manifest descriptions and
+  the diameter error message no longer name the CAD program the thread tables came from —
+  they are described as the thread XML tables.
+- `tools/gen_table.py` takes the two XML paths as arguments; the hard-coded local folder
+  defaults are gone.
+
 ## 0.5.1
 
 - Fixed: **Thread Existing Shaft** now cuts the thread to the table's external major
