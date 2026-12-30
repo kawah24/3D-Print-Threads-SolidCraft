@@ -21,7 +21,7 @@
   </a>
 </p>
 
-**3D Print Threads (Fusion XML)** is a SolidCraft plugin by [RockHouse](https://ko-fi.com/rockhouse) that makes **printable threads** from the two Fusion 360 custom-thread tables:
+**3D Print Threads (Fusion XML)** is a SolidCraft plugin by [kawah24](https://github.com/kawah24) that makes **printable threads** from the two Fusion 360 custom-thread tables:
 
 - `Custom Threads 3D 6-40mm.xml` (thread family **3D printing 6-40mm**)
 - `Custom Threads 3D 40-100mm.xml` (thread family **3D printing 40-100mm**)
