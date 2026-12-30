@@ -151,12 +151,6 @@ solidcraft-cli plugin check solidcraft-3d-print-threads
 solidcraft-cli plugin test solidcraft-3d-print-threads
 ```
 
-Regenerate `src/thread_table.rs` from the XML files:
-
-```sh
-python tools/gen_table.py "D:/CAD/Fusion 360 Thread/Custom Threads 3D 6-40mm.xml" "D:/CAD/Fusion 360 Thread/Custom Threads 3D 40-100mm.xml" src/thread_table.rs
-```
-
 ## Layout
 
 - `plugin.json` – manifest, dialogs, permissions, commands
