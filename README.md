@@ -64,6 +64,8 @@ Every size from **M6 to M100** is available with the five pitches the XML files 
 2. Pick `solidcraft-3d-print-threads.zip` and confirm.
 3. The plugin adds a **3D Print Threads** button (dropdown: **Threaded Rod**, **Hex or Round Nut**, **Thread Existing Shaft**, **Thread Existing Hole**) to the Model tab's Plugins group and the Plugins menu.
 
+![The 3D Print Threads dropdown menu in the Model tab](docs/ui-menu.png)
+
 Requires SolidCraft 0.51.2 or newer. The plugin uses only `commands@0.1`, asks for no file, folder or network access, and has no permissions to approve.
 
 ## Use
@@ -99,6 +101,8 @@ Creates a new nut body at the origin with the exact internal-thread diameters.
 ### Thread Existing Shaft
 
 Cuts an external thread into a round shaft you already have — any body in the design, at any position or orientation.
+
+![The Thread Existing Shaft dialog](docs/ui-dialog-thread-existing-shaft.png)
 
 | Setting | What it does |
 |---|---|
