@@ -1,6 +1,27 @@
 # 3D Print Threads (Fusion XML)
 
-A SolidCraft plugin that makes **printable threads** from the two Fusion 360 custom-thread tables:
+<p align="center">
+  <a href="https://github.com/kawah24/3D-Print-Threads-SolidCraft/releases/latest">
+    <img src="https://img.shields.io/badge/Download-plugin%20ZIP-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Download plugin ZIP">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/kawah24/3D-Print-Threads-SolidCraft/releases/latest">
+    <img src="https://img.shields.io/github/v/release/kawah24/3D-Print-Threads-SolidCraft?style=flat-square&label=Latest%20release" alt="Latest release">
+  </a>
+  <a href="https://github.com/kawah24/3D-Print-Threads-SolidCraft/releases">
+    <img src="https://img.shields.io/github/downloads/kawah24/3D-Print-Threads-SolidCraft/total?style=flat-square" alt="Downloads">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://ko-fi.com/rockhouse">
+    <img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Buy me a coffee on Ko-fi">
+  </a>
+</p>
+
+**3D Print Threads (Fusion XML)** is a SolidCraft plugin by [RockHouse](https://ko-fi.com/rockhouse) that makes **printable threads** from the two Fusion 360 custom-thread tables:
 
 - `Custom Threads 3D 6-40mm.xml` (thread family **3D printing 6-40mm**)
 - `Custom Threads 3D 40-100mm.xml` (thread family **3D printing 40-100mm**)
@@ -161,6 +182,10 @@ solidcraft-cli plugin test solidcraft-3d-print-threads
 - `tests/` – real-host test cases (rod, hex nut, round nut, left-hand/X-axis, name clash, shaft and hole on existing bodies incl. partial range, chamfers, refusals)
 - `tests/fixtures/` – small designs the cases run on (existing shaft, ring with hole, thick shaft, X-axis shaft)
 - `icons/`, `docs/` – icons and snapshots
+
+## Support
+
+If this plugin saves you design time, you can buy me a coffee on [Ko-fi](https://ko-fi.com/rockhouse) - always appreciated. ☕
 
 ## License
 
