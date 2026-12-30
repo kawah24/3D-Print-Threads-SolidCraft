@@ -1,0 +1,19 @@
+{
+  "entry": "nut",
+  "description": "A width across flats too small for the thread is refused with a clear message",
+  "params": {
+    "diameter": 6,
+    "pitch": "1.0",
+    "clearance": "0.2",
+    "shape": "hex",
+    "height": 5,
+    "across_flats": 5,
+    "chamfer_mouth": true,
+    "hand": "right",
+    "axis": "Z"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "leaves less than 1 mm of wall"
+  }
+}

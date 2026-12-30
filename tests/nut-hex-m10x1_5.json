@@ -1,0 +1,31 @@
+{
+  "entry": "nut",
+  "description": "M10x1.5 hex nut, Clearance:0,2, auto width across flats, along Z",
+  "params": {
+    "diameter": 10,
+    "pitch": "1.5",
+    "clearance": "0.2",
+    "shape": "hex",
+    "height": 8,
+    "chamfer_mouth": true,
+    "hand": "right",
+    "axis": "Z"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M10x1.5",
+        "type": "internal",
+        "shape": "hex",
+        "class": "Clearance:0,2",
+        "major_diameter": 10.00625,
+        "pitch_diameter": 9.725,
+        "minor_diameter": 9.44375,
+        "tap_drill": 8.5,
+        "across_flats": 16.0,
+        "height": 8.0
+      }
+    },
+    "model": {"body_count": 1}
+  }
+}

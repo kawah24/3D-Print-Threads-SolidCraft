@@ -1,0 +1,33 @@
+{
+  "entry": "shaft",
+  "design": "fixtures/shaft-blank.sc",
+  "description": "M10x1.5 thread only on a 10 mm band starting 5 mm up an existing \u00d810 x 30 shaft",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Shaft",
+        "index": 0
+      }
+    ],
+    "diameter": 10,
+    "pitch": "1.5",
+    "clearance": "0.2",
+    "start": 5,
+    "length": 10
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "start": 5.0,
+        "thread_length": 10.0
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 2283.5600294288474
+      }
+    }
+  }
+}

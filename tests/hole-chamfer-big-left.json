@@ -1,0 +1,49 @@
+{
+  "entry": "hole",
+  "description": "the same large 45\u00b0 countersink threaded left-hand, M10x2.5: countersink filled to a blank, straight left-hand thread cut through to the top face",
+  "design": "fixtures/hole-chamfer-big.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Ring",
+        "index": 0,
+        "point": [
+          5.0,
+          0,
+          2.5
+        ]
+      }
+    ],
+    "diameter": 10,
+    "pitch": "2.5",
+    "clearance": "0.2",
+    "hand": "left"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M10x2.5",
+        "thread_length": 10.0,
+        "thread_start": 0.0,
+        "chamfer_extension": {
+          "low": 0.0,
+          "high": 5.0
+        },
+        "chamfer_thread": {
+          "low": 0.0,
+          "high": 5.0
+        },
+        "filled_to_diameter": 9.00625,
+        "bored_to_diameter": null,
+        "hand": "left"
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 6362.193064358676
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "entry": "hole",
+  "description": "a design that already has an M10x1.5 rod keeps its feature names: the M10x1.5 hole gets the '#2' stem instead of failing on the taken 'M10x1.5 thread profile'",
+  "design": "fixtures/clash-rod.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Ring",
+        "index": 3,
+        "point": [
+          4.5,
+          -0.21,
+          2.36
+        ]
+      }
+    ],
+    "diameter": 10,
+    "pitch": "1.5",
+    "clearance": "0.2",
+    "chamfer_mouth": false,
+    "hand": "right"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M10x1.5",
+        "feature_prefix": "M10x1.5 #2",
+        "type": "internal",
+        "part": "existing hole",
+        "bored_to_diameter": 9.44375
+      }
+    },
+    "model": {
+      "body_count": 2,
+      "total": {
+        "volume_mm3": 8463.349454123885
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "entry": "shaft",
+  "design": "fixtures/xshaft.sc",
+  "description": "M10x1.5 thread on an existing \u00d810 shaft lying along X: same result as along Z",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "XShaft",
+        "index": 0
+      }
+    ],
+    "diameter": 10,
+    "pitch": "1.5",
+    "clearance": "0.2"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "axis": "X",
+        "thread_length": 30.0
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 2139.0700174355334
+      }
+    }
+  }
+}

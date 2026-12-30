@@ -1,0 +1,46 @@
+{
+  "entry": "hole",
+  "description": "M10x1.5 internal thread cut into an existing ring's \u00d89.0 hole: reamed to the minor diameter \u00d89.44375, then threaded",
+  "design": "fixtures/ring-blank.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Ring",
+        "index": 3,
+        "point": [
+          4.5,
+          -0.21,
+          2.36
+        ]
+      }
+    ],
+    "diameter": 10,
+    "pitch": "1.5",
+    "clearance": "0.2",
+    "chamfer_mouth": false,
+    "hand": "right"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M10x1.5",
+        "type": "internal",
+        "part": "existing hole",
+        "class": "Clearance:0,2",
+        "major_diameter": 10.00625,
+        "pitch_diameter": 9.725,
+        "minor_diameter": 9.44375,
+        "tap_drill": 8.5,
+        "hole_diameter": 9.0,
+        "bored_to_diameter": 9.44375
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 6325.322302086283
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "entry": "shaft",
+  "description": "a 2 mm 45-degree chamfer made before threading: the M10x1.5 thread runs through the chamfer cone (extension 2.0 mm, thread length 30 = 28 face + 2 cone) instead of stopping under it",
+  "design": "fixtures/shaft-chamfer.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Shaft",
+        "index": 2,
+        "point": [
+          10,
+          3,
+          14.0
+        ]
+      }
+    ],
+    "diameter": 10,
+    "pitch": "1.5",
+    "clearance": "0.2",
+    "hand": "right"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M10x1.5",
+        "thread_length": 30.0,
+        "thread_start": 0.0,
+        "chamfer_extension": {
+          "low": 0.0,
+          "high": 2.0
+        }
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 2098.0219014445574
+      }
+    }
+  }
+}

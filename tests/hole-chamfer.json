@@ -1,0 +1,26 @@
+{
+  "entry": "hole",
+  "design": "fixtures/ring-blank.sc",
+  "description": "chamfered hole mouth on an existing ring",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Ring",
+        "index": 3
+      }
+    ],
+    "diameter": 10,
+    "pitch": "1.5",
+    "clearance": "0.2",
+    "chamfer_mouth": true
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 6324.272266996822
+      }
+    }
+  }
+}

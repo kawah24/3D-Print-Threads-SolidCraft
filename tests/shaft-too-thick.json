@@ -1,0 +1,21 @@
+{
+  "entry": "shaft",
+  "design": "fixtures/thick.sc",
+  "description": "a \u00d820 shaft is refused for M10x1.5: thicker than the largest blank",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Thick",
+        "index": 0
+      }
+    ],
+    "diameter": 10,
+    "pitch": "1.5",
+    "clearance": "0.2"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "leaves no crest"
+  }
+}

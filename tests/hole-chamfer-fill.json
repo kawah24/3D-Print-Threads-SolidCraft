@@ -1,0 +1,48 @@
+{
+  "entry": "hole",
+  "description": "a hole LARGER than the thread's minor diameter (here the nominal \u00d810.0) with a 2 mm chamfer made before threading, M10x2.5: filled to the minor diameter, the widening chamfer cone is filled back to a cylindrical blank as well and the normal coil thread is cut straight through to the mouth face \u2014 the result is the same full-length threaded hole as without the chamfer (volume 6362.193 = straight \u00d810 hole threaded M10x2.5 through 10 mm)",
+  "design": "fixtures/hole-chamfer-fill.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "BigRing",
+        "index": 0,
+        "point": [
+          5.0,
+          0,
+          4.0
+        ]
+      }
+    ],
+    "diameter": 10,
+    "pitch": "2.5",
+    "clearance": "0.2",
+    "hand": "right"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M10x2.5",
+        "thread_length": 10.0,
+        "thread_start": 0.0,
+        "chamfer_extension": {
+          "low": 0.0,
+          "high": 2.0
+        },
+        "filled_to_diameter": 9.00625,
+        "bored_to_diameter": null,
+        "chamfer_thread": {
+          "low": 0.0,
+          "high": 2.0
+        }
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 6362.193064358674
+      }
+    }
+  }
+}

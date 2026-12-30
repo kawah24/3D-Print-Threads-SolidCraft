@@ -1,0 +1,49 @@
+{
+  "entry": "hole",
+  "description": "a \u00d810 hole with a large 45\u00b0 chamfer at the LOW end of the picked face (below it: cone widening downwards 5 mm to \u00d820), M10x2.5: the chamfer cone is filled back to a blank and the thread runs straight through to the bottom face; chamfer_thread.low = 5.0, thread_start = -5.0",
+  "design": "fixtures/hole-chamfer-low.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Ring",
+        "index": 3,
+        "point": [
+          5.0,
+          0,
+          7.5
+        ]
+      }
+    ],
+    "diameter": 10,
+    "pitch": "2.5",
+    "clearance": "0.2",
+    "hand": "right"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M10x2.5",
+        "thread_length": 10.0,
+        "thread_start": -5.0,
+        "chamfer_extension": {
+          "low": 5.0,
+          "high": 0.0
+        },
+        "chamfer_thread": {
+          "low": 5.0,
+          "high": 0.0
+        },
+        "filled_to_diameter": 9.00625,
+        "bored_to_diameter": null,
+        "hand": "right"
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 6362.193064358676
+      }
+    }
+  }
+}

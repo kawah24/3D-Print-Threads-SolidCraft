@@ -1,0 +1,585 @@
+{
+  "id": "solidcraft-3d-print-threads",
+  "name": "3D Print Threads (Fusion XML)",
+  "version": "0.5.1",
+  "min_host_version": "0.51.2",
+  "description": "3D-print threads from the Fusion 360 XML tables '3D printing 6-40mm' and '40-100mm' (M6 to M100, pitch 1.0 to 3.0 mm, Clearance:0,2 and Clearance:0,4): new threaded rods and hex/round nuts, and threads cut into existing shafts and holes.",
+  "capabilities": [
+    "commands@0.1"
+  ],
+  "runtime": {
+    "module": "plugin.wasm",
+    "entries": [
+      {
+        "name": "rod",
+        "title": "Threaded Rod",
+        "description": "A new external-threaded rod using the exact major, pitch and minor diameters of the Fusion XML tables.",
+        "effect": "edit",
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model"
+          },
+          {
+            "kind": "menu",
+            "name": "3D Print Threads"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "title": "Threaded Rod",
+          "x-solidcraft-icon": "icons/rod.svg",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Threaded Rod",
+          "additionalProperties": false,
+          "required": [
+            "diameter"
+          ],
+          "properties": {
+            "diameter": {
+              "type": "integer",
+              "title": "Diameter",
+              "default": 10,
+              "minimum": 6,
+              "maximum": 100,
+              "x-solidcraft-section": "Thread size",
+              "description": "Nominal diameter in mm, from M6 to M100 (whole millimetres). Every size in the tables has the five pitches below."
+            },
+            "pitch": {
+              "type": "string",
+              "title": "Pitch",
+              "default": "1.5",
+              "description": "Distance from one turn to the next. The Fusion tables list 1.0, 1.5, 2.0, 2.5 and 3.0 mm for every size.",
+              "oneOf": [
+                {
+                  "const": "1.0",
+                  "title": "1.0 mm"
+                },
+                {
+                  "const": "1.5",
+                  "title": "1.5 mm"
+                },
+                {
+                  "const": "2.0",
+                  "title": "2.0 mm"
+                },
+                {
+                  "const": "2.5",
+                  "title": "2.5 mm"
+                },
+                {
+                  "const": "3.0",
+                  "title": "3.0 mm"
+                }
+              ]
+            },
+            "clearance": {
+              "type": "string",
+              "title": "Clearance class",
+              "default": "0.2",
+              "description": "Print fit. External threads shrink and internal threads grow by half this class on each side. Use the same class on both parts.",
+              "oneOf": [
+                {
+                  "const": "0.2",
+                  "title": "0.2 mm (Clearance:0,2)"
+                },
+                {
+                  "const": "0.4",
+                  "title": "0.4 mm (Clearance:0,4)"
+                }
+              ]
+            },
+            "length": {
+              "type": "number",
+              "title": "Length",
+              "unit": "mm",
+              "default": 30,
+              "exclusiveMinimum": 0,
+              "maximum": 2000,
+              "x-solidcraft-section": "Rod",
+              "description": "Overall length of the threaded rod. At least one pitch."
+            },
+            "chamfer_ends": {
+              "type": "boolean",
+              "title": "45° chamfer at both ends",
+              "default": true,
+              "description": "Lead-in chamfer of one thread depth at each end, so the thread starts easily. Turn off for square ends."
+            },
+            "hand": {
+              "type": "string",
+              "title": "Hand",
+              "default": "right",
+              "enum": [
+                "right",
+                "left"
+              ],
+              "description": "right = standard thread (tightens clockwise); left = left-hand thread."
+            },
+            "axis": {
+              "type": "string",
+              "title": "Axis",
+              "default": "Z",
+              "enum": [
+                "Z",
+                "X",
+                "Y"
+              ],
+              "description": "Direction the rod grows from the origin. Z stands upright, ready to print."
+            }
+          }
+        }
+      },
+      {
+        "name": "nut",
+        "title": "Hex or Round Nut",
+        "description": "A new hex or round nut with an internal thread using the exact diameters of the Fusion XML tables.",
+        "effect": "edit",
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model"
+          },
+          {
+            "kind": "menu",
+            "name": "3D Print Threads"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "title": "Hex or Round Nut",
+          "x-solidcraft-icon": "icons/nut.svg",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Nut",
+          "additionalProperties": false,
+          "required": [
+            "diameter"
+          ],
+          "properties": {
+            "diameter": {
+              "type": "integer",
+              "title": "Diameter",
+              "default": 10,
+              "minimum": 6,
+              "maximum": 100,
+              "x-solidcraft-section": "Thread size",
+              "description": "Nominal diameter in mm, from M6 to M100 (whole millimetres). Every size in the tables has the five pitches below."
+            },
+            "pitch": {
+              "type": "string",
+              "title": "Pitch",
+              "default": "1.5",
+              "description": "Distance from one turn to the next. The Fusion tables list 1.0, 1.5, 2.0, 2.5 and 3.0 mm for every size.",
+              "oneOf": [
+                {
+                  "const": "1.0",
+                  "title": "1.0 mm"
+                },
+                {
+                  "const": "1.5",
+                  "title": "1.5 mm"
+                },
+                {
+                  "const": "2.0",
+                  "title": "2.0 mm"
+                },
+                {
+                  "const": "2.5",
+                  "title": "2.5 mm"
+                },
+                {
+                  "const": "3.0",
+                  "title": "3.0 mm"
+                }
+              ]
+            },
+            "clearance": {
+              "type": "string",
+              "title": "Clearance class",
+              "default": "0.2",
+              "description": "Print fit. External threads shrink and internal threads grow by half this class on each side. Use the same class on both parts.",
+              "oneOf": [
+                {
+                  "const": "0.2",
+                  "title": "0.2 mm (Clearance:0,2)"
+                },
+                {
+                  "const": "0.4",
+                  "title": "0.4 mm (Clearance:0,4)"
+                }
+              ]
+            },
+            "shape": {
+              "type": "string",
+              "title": "Shape",
+              "default": "hex",
+              "x-solidcraft-section": "Nut",
+              "description": "Hex nut with six flats, or a round nut (plain cylinder).",
+              "oneOf": [
+                {
+                  "const": "hex",
+                  "title": "Hex nut"
+                },
+                {
+                  "const": "round",
+                  "title": "Round nut"
+                }
+              ]
+            },
+            "height": {
+              "type": "number",
+              "title": "Height",
+              "unit": "mm",
+              "default": 8,
+              "exclusiveMinimum": 0,
+              "maximum": 2000,
+              "description": "Thickness of the nut along its axis. At least one pitch."
+            },
+            "across_flats": {
+              "type": "number",
+              "title": "Width across flats",
+              "unit": "mm",
+              "exclusiveMinimum": 0,
+              "x-solidcraft-visible-when": {
+                "field": "shape",
+                "eq": "hex"
+              },
+              "description": "Wrench size. Leave empty for the automatic size from the diameter (for example 16 mm for M10)."
+            },
+            "outer_diameter": {
+              "type": "number",
+              "title": "Outside diameter",
+              "unit": "mm",
+              "exclusiveMinimum": 0,
+              "x-solidcraft-visible-when": {
+                "field": "shape",
+                "eq": "round"
+              },
+              "description": "Outside diameter of the round nut. Leave empty for diameter + 6 mm."
+            },
+            "chamfer_mouth": {
+              "type": "boolean",
+              "title": "45° chamfer at the thread mouth",
+              "default": true,
+              "description": "Countersink lead-in at both holes, one thread depth. Turn off for square mouths."
+            },
+            "hand": {
+              "type": "string",
+              "title": "Hand",
+              "default": "right",
+              "enum": [
+                "right",
+                "left"
+              ],
+              "description": "right = standard thread (tightens clockwise); left = left-hand thread."
+            },
+            "axis": {
+              "type": "string",
+              "title": "Axis",
+              "default": "Z",
+              "enum": [
+                "Z",
+                "X",
+                "Y"
+              ],
+              "description": "Direction the nut's axis runs from the origin. Z lies flat, ready to print."
+            }
+          }
+        }
+      },
+      {
+        "name": "shaft",
+        "title": "Thread Existing Shaft",
+        "description": "Cuts an external thread from the Fusion XML tables into an existing round shaft: pick the shaft's cylindrical face. A chamfer cone at an end of the face is threaded through automatically.",
+        "effect": "edit",
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model"
+          },
+          {
+            "kind": "menu",
+            "name": "3D Print Threads"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "title": "Thread Existing Shaft",
+          "x-solidcraft-icon": "icons/shaft.svg",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Thread Shaft",
+          "additionalProperties": false,
+          "required": [
+            "face",
+            "diameter"
+          ],
+          "properties": {
+            "face": {
+              "type": "array",
+              "title": "Shaft face",
+              "description": "Pick the round outer face of the shaft to thread. The thread axis, centre and shaft diameter come from this face.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "diameter": {
+              "type": "integer",
+              "title": "Diameter",
+              "default": 10,
+              "minimum": 6,
+              "maximum": 100,
+              "x-solidcraft-section": "Thread size",
+              "description": "Nominal diameter in mm, from M6 to M100 (whole millimetres). Every size in the tables has the five pitches below."
+            },
+            "pitch": {
+              "type": "string",
+              "title": "Pitch",
+              "default": "1.5",
+              "description": "Distance from one turn to the next. The Fusion tables list 1.0, 1.5, 2.0, 2.5 and 3.0 mm for every size.",
+              "oneOf": [
+                {
+                  "const": "1.0",
+                  "title": "1.0 mm"
+                },
+                {
+                  "const": "1.5",
+                  "title": "1.5 mm"
+                },
+                {
+                  "const": "2.0",
+                  "title": "2.0 mm"
+                },
+                {
+                  "const": "2.5",
+                  "title": "2.5 mm"
+                },
+                {
+                  "const": "3.0",
+                  "title": "3.0 mm"
+                }
+              ]
+            },
+            "clearance": {
+              "type": "string",
+              "title": "Clearance class",
+              "default": "0.2",
+              "description": "Print fit. External threads shrink and internal threads grow by half this class on each side. Use the same class on both parts.",
+              "oneOf": [
+                {
+                  "const": "0.2",
+                  "title": "0.2 mm (Clearance:0,2)"
+                },
+                {
+                  "const": "0.4",
+                  "title": "0.4 mm (Clearance:0,4)"
+                }
+              ]
+            },
+            "start": {
+              "type": "number",
+              "title": "Start",
+              "unit": "mm",
+              "default": 0,
+              "minimum": 0,
+              "x-solidcraft-section": "Thread range",
+              "description": "Distance from the near end of the picked face to where the thread starts. 0 starts at the face's own end."
+            },
+            "length": {
+              "type": "number",
+              "title": "Length",
+              "unit": "mm",
+              "exclusiveMinimum": 0,
+              "maximum": 2000,
+              "description": "Length of the threaded section along the face. Leave empty to thread the whole face."
+            },
+            "chamfer_ends": {
+              "type": "boolean",
+              "title": "45° chamfer at the thread ends",
+              "default": false,
+              "description": "Chamfers the existing round edge where the threaded section reaches the end of the face. An end that already has a chamfer cone is not chamfered again: the thread runs through that cone. Ends inside the face are left as they are."
+            },
+            "hand": {
+              "type": "string",
+              "title": "Hand",
+              "default": "right",
+              "enum": [
+                "right",
+                "left"
+              ],
+              "description": "right = standard thread (tightens clockwise); left = left-hand thread."
+            }
+          }
+        }
+      },
+      {
+        "name": "hole",
+        "title": "Thread Existing Hole",
+        "description": "Cuts an internal thread from the Fusion XML tables into an existing round hole: pick its cylindrical wall. The hole is reamed or filled to the minor diameter, then threaded; an end chamfer cone is filled and threaded through to the mouth.",
+        "effect": "edit",
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model"
+          },
+          {
+            "kind": "menu",
+            "name": "3D Print Threads"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "title": "Thread Existing Hole",
+          "x-solidcraft-icon": "icons/hole.svg",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Thread Hole",
+          "additionalProperties": false,
+          "required": [
+            "face",
+            "diameter"
+          ],
+          "properties": {
+            "face": {
+              "type": "array",
+              "title": "Hole face",
+              "description": "Pick the round wall of the hole to thread. The thread axis, centre and hole diameter come from this face.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "diameter": {
+              "type": "integer",
+              "title": "Diameter",
+              "default": 10,
+              "minimum": 6,
+              "maximum": 100,
+              "x-solidcraft-section": "Thread size",
+              "description": "Nominal diameter in mm, from M6 to M100 (whole millimetres). Every size in the tables has the five pitches below."
+            },
+            "pitch": {
+              "type": "string",
+              "title": "Pitch",
+              "default": "1.5",
+              "description": "Distance from one turn to the next. The Fusion tables list 1.0, 1.5, 2.0, 2.5 and 3.0 mm for every size.",
+              "oneOf": [
+                {
+                  "const": "1.0",
+                  "title": "1.0 mm"
+                },
+                {
+                  "const": "1.5",
+                  "title": "1.5 mm"
+                },
+                {
+                  "const": "2.0",
+                  "title": "2.0 mm"
+                },
+                {
+                  "const": "2.5",
+                  "title": "2.5 mm"
+                },
+                {
+                  "const": "3.0",
+                  "title": "3.0 mm"
+                }
+              ]
+            },
+            "clearance": {
+              "type": "string",
+              "title": "Clearance class",
+              "default": "0.2",
+              "description": "Print fit. External threads shrink and internal threads grow by half this class on each side. Use the same class on both parts.",
+              "oneOf": [
+                {
+                  "const": "0.2",
+                  "title": "0.2 mm (Clearance:0,2)"
+                },
+                {
+                  "const": "0.4",
+                  "title": "0.4 mm (Clearance:0,4)"
+                }
+              ]
+            },
+            "start": {
+              "type": "number",
+              "title": "Start",
+              "unit": "mm",
+              "default": 0,
+              "minimum": 0,
+              "x-solidcraft-section": "Thread range",
+              "description": "Distance from the near end of the picked face to where the thread starts. 0 starts at the face's own end."
+            },
+            "length": {
+              "type": "number",
+              "title": "Length",
+              "unit": "mm",
+              "exclusiveMinimum": 0,
+              "maximum": 2000,
+              "description": "Length of the threaded section along the face. Leave empty to thread the whole face."
+            },
+            "chamfer_mouth": {
+              "type": "boolean",
+              "title": "45° chamfer at the hole mouth",
+              "default": false,
+              "description": "Countersinks the existing round edge where the threaded section reaches the end of the face. An end that already has a chamfer cone is not chamfered again: the cone is filled back to a blank and the thread runs straight through it to the mouth face."
+            },
+            "hand": {
+              "type": "string",
+              "title": "Hand",
+              "default": "right",
+              "enum": [
+                "right",
+                "left"
+              ],
+              "description": "right = standard thread (tightens clockwise); left = left-hand thread."
+            }
+          }
+        }
+      }
+    ],
+    "commands": [
+      "solid.cylinder",
+      "solid.chamfer",
+      "sketch.create",
+      "sketch.line",
+      "sketch.finish",
+      "sketch.polygon.inscribed",
+      "solid.extrude",
+      "solid.coil",
+      "solid.combine",
+      "timeline.group",
+      "browser.visibility",
+      "model.faces",
+      "timeline.inspect"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "3D Print Threads",
+        "icon": "icons/threads.svg",
+        "entries": [
+          "rod",
+          "nut",
+          "shaft",
+          "hole"
+        ]
+      }
+    ],
+    "limits": {
+      "fuel": 200000000,
+      "memory_mib": 64,
+      "deadline_ms": 30000
+    }
+  }
+}

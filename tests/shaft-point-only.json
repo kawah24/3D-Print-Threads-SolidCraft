@@ -1,0 +1,31 @@
+{
+  "entry": "shaft",
+  "design": "fixtures/shaft-blank.sc",
+  "description": "a pick that carries only a point still finds the face",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Shaft",
+        "point": [
+          6.47,
+          7.78,
+          12.46
+        ]
+      }
+    ],
+    "diameter": 10,
+    "pitch": "1.5",
+    "clearance": "0.2"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M10x1.5"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

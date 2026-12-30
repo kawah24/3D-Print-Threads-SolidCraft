@@ -1,0 +1,49 @@
+{
+  "entry": "hole",
+  "description": "a \u00d810 hole through a \u00d830 ring with a large 45\u00b0 countersink (5 mm deep, opening to \u00d820), M10x2.5: the countersink is filled back to a cylindrical blank and the normal coil thread is cut straight through to the top face \u2014 the thread runs at constant diameter right to the rim (same result as a straight \u00d810 hole threaded through 10 mm), chamfer_thread.high = 5.0",
+  "design": "fixtures/hole-chamfer-big.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Ring",
+        "index": 0,
+        "point": [
+          5.0,
+          0,
+          2.5
+        ]
+      }
+    ],
+    "diameter": 10,
+    "pitch": "2.5",
+    "clearance": "0.2",
+    "hand": "right"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M10x2.5",
+        "thread_length": 10.0,
+        "thread_start": 0.0,
+        "chamfer_extension": {
+          "low": 0.0,
+          "high": 5.0
+        },
+        "chamfer_thread": {
+          "low": 0.0,
+          "high": 5.0
+        },
+        "filled_to_diameter": 9.00625,
+        "bored_to_diameter": null,
+        "hand": "right"
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 6362.193064358676
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "entry": "rod",
+  "description": "M36x3.0 left-hand rod without chamfers along X, Clearance:0,4",
+  "params": {
+    "diameter": 36,
+    "pitch": "3.0",
+    "clearance": "0.4",
+    "length": 45,
+    "chamfer_ends": false,
+    "hand": "left",
+    "axis": "X"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M36x3.0",
+        "class": "Clearance:0,4",
+        "major_diameter": 35.6125,
+        "pitch_diameter": 35.05,
+        "minor_diameter": 34.4875,
+        "hand": "left",
+        "axis": "X",
+        "thread_length": 45.0
+      }
+    },
+    "model": {"body_count": 1}
+  }
+}

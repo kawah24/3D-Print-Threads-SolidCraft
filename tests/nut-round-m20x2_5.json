@@ -1,0 +1,29 @@
+{
+  "entry": "nut",
+  "description": "M20x2.5 round nut, Clearance:0,4, 28 mm outside diameter",
+  "params": {
+    "diameter": 20,
+    "pitch": "2.5",
+    "clearance": "0.4",
+    "shape": "round",
+    "height": 10,
+    "outer_diameter": 28,
+    "chamfer_mouth": true,
+    "hand": "right",
+    "axis": "Z"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M20x2.5",
+        "shape": "round",
+        "class": "Clearance:0,4",
+        "major_diameter": 20.04375,
+        "pitch_diameter": 19.575,
+        "minor_diameter": 19.10625,
+        "outer_diameter": 28.0
+      }
+    },
+    "model": {"body_count": 1}
+  }
+}

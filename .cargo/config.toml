@@ -1,0 +1,4 @@
+# The self-contained GNU toolchain from rustup ships rust-lld but not gcc's LTO
+# plugin, so link host build scripts with rust-lld.
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld"

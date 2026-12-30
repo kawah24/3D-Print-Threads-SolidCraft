@@ -1,0 +1,46 @@
+{
+  "entry": "hole",
+  "description": "a \u00d89.6 hole (between the minor and nominal diameters) with a 1 mm chamfer, M10x2.5: filled to the minor diameter, the chamfer cone filled back to a cylinder and threaded straight through to the mouth face \u2014 same full threaded hole as a straight \u00d810 hole threaded M10x2.5",
+  "design": "fixtures/hole-chamfer-fill-mid.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "MidRing",
+        "index": 4,
+        "point": [
+          4.6,
+          0,
+          4.5
+        ]
+      }
+    ],
+    "diameter": 10,
+    "pitch": "2.5",
+    "clearance": "0.2",
+    "hand": "right"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M10x2.5",
+        "thread_length": 10.0,
+        "chamfer_extension": {
+          "low": 0.0,
+          "high": 1.0
+        },
+        "filled_to_diameter": 9.00625,
+        "chamfer_thread": {
+          "low": 0.0,
+          "high": 1.0
+        }
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 6362.193064358674
+      }
+    }
+  }
+}

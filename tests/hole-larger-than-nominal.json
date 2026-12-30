@@ -1,0 +1,20 @@
+{
+  "entry": "hole",
+  "design": "fixtures/widehole.sc",
+  "description": "a \u00d812 hole is larger than the M10x1.5 nominal diameter and is refused",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "WideRing",
+        "index": 3
+      }
+    ],
+    "diameter": 10,
+    "pitch": "1.5"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "larger than the M10x1.5 nominal diameter"
+  }
+}

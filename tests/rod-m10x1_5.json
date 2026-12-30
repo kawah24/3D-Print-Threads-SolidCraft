@@ -1,0 +1,27 @@
+{
+  "entry": "rod",
+  "description": "M10x1.5 rod, Clearance:0,2, 30 mm, chamfered, right-hand, along Z",
+  "params": {
+    "diameter": 10,
+    "pitch": "1.5",
+    "clearance": "0.2",
+    "length": 30,
+    "chamfer_ends": true,
+    "hand": "right",
+    "axis": "Z"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M10x1.5",
+        "type": "external",
+        "class": "Clearance:0,2",
+        "major_diameter": 9.80625,
+        "pitch_diameter": 9.525,
+        "minor_diameter": 9.24375,
+        "thread_length": 30.0
+      }
+    },
+    "model": {"body_count": 1}
+  }
+}

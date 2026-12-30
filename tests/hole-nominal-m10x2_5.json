@@ -1,0 +1,30 @@
+{
+  "entry": "hole",
+  "design": "fixtures/bighole.sc",
+  "description": "a \u00d810.0 hole with M10x2.5 (the dialog case): filled down to the minor diameter \u00d89.00625 automatically, then threaded",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "BigRing",
+        "index": 3
+      }
+    ],
+    "diameter": 10,
+    "pitch": "2.5",
+    "clearance": "0.2"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M10x2.5",
+        "hole_diameter": 10.0,
+        "filled_to_diameter": 9.00625,
+        "thread_length": 10.0
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

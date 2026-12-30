@@ -1,0 +1,20 @@
+{
+  "entry": "shaft",
+  "design": "fixtures/shaft-blank.sc",
+  "description": "a flat face is refused with a message to pick the round face",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Shaft",
+        "index": 1
+      }
+    ],
+    "diameter": 10,
+    "pitch": "1.5"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "not round"
+  }
+}
