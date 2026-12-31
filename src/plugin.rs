@@ -1066,6 +1066,13 @@ struct CylinderFace {
     cone_low: ChamferCone,
     /// The chamfer cone at the high end, when one continues the face there.
     cone_high: ChamferCone,
+    /// True when the face's low end is a free (convex) end: the body stops there at
+    /// a square end face (a shaft tip, a hole mouth). False when the material widens
+    /// past the end (a shaft standing on a base, a counterbore floor, a blind hole's
+    /// floor), where the corner is concave.
+    free_low: bool,
+    /// True when the face's high end is a free (convex) end.
+    free_high: bool,
 }
 
 fn resolve_cylinder_face(params: &Value) -> Result<CylinderFace, PluginError> {
@@ -1193,6 +1200,7 @@ fn resolve_cylinder_face(params: &Value) -> Result<CylinderFace, PluginError> {
         axial_start,
         axial_start + height,
     );
+    let (free_low, free_high) = free_face_ends(faces, origin, axis, axial_start, axial_start + height);
     Ok(CylinderFace {
         body: pick.body,
         index,
@@ -1205,7 +1213,59 @@ fn resolve_cylinder_face(params: &Value) -> Result<CylinderFace, PluginError> {
         chamfer_high: cone_high.extent,
         cone_low,
         cone_high,
+        free_low,
+        free_high,
     })
+}
+
+/// Which ends of a cylindrical face are free (convex) ends. The end of the face is
+/// free when a planar face of the body lies in the end plane, square to the axis, and
+/// faces the same way the face runs out (outward): a shaft tip's end cap, the rim of a
+/// hole's mouth. Turning a chamfer there cuts a lead-in cone out of the solid's own
+/// corner. Where the material widens past the end instead (a shaft standing on a
+/// base, a blind hole's floor, a counterbore floor) the plane at the end faces back
+/// toward the face: the corner is concave, and chamfering it would cut a flared skirt
+/// into the surrounding face instead of a lead-in.
+fn free_face_ends(
+    faces: &[Value],
+    origin: [f64; 3],
+    axis: [f64; 3],
+    lo: f64,
+    hi: f64,
+) -> (bool, bool) {
+    let mut low = false;
+    let mut high = false;
+    let axial_tol = 1e-3;
+    for face in faces {
+        if face.get("surface_type").and_then(Value::as_str) != Some("plane") {
+            continue;
+        }
+        let Some(normal) = face.get("plane_normal").and_then(value_point) else {
+            continue;
+        };
+        let normal_len = dot(normal, normal).sqrt();
+        if !normal_len.is_finite() || normal_len < 1e-9 {
+            continue;
+        }
+        let n = scale(normal, 1.0 / normal_len);
+        let facing = dot(n, axis);
+        if facing.abs() < 1.0 - 1e-6 {
+            continue; // the plane is not square to the axis
+        }
+        let Some(centroid) = face.get("centroid").and_then(value_point) else {
+            continue;
+        };
+        let t = dot(sub(centroid, origin), axis);
+        // Low end: the face runs out toward -axis, so a free end cap faces -axis.
+        if (t - lo).abs() <= axial_tol && facing <= -1.0 + 1e-6 {
+            low = true;
+        }
+        // High end: the face runs out toward +axis, so a free end cap faces +axis.
+        if (t - hi).abs() <= axial_tol && facing >= 1.0 - 1e-6 {
+            high = true;
+        }
+    }
+    (low, high)
 }
 
 /// The chamfer cones that continue a cylindrical face past its ends. A cone counts
@@ -1391,7 +1451,9 @@ fn extend_over_chamfers(face: &CylinderFace, start: f64, length: f64) -> (f64, f
 }
 
 /// End chamfers at the ends of the threaded span that coincide with the ends of the
-/// picked face (the only places where a round edge exists on the existing body).
+/// picked face (the only places where a round edge exists on the existing body). An
+/// end is chamfered only when it is a free (convex) end of the face; returns whether
+/// the low and the high end were chamfered.
 fn chamfer_span_ends(
     builder: &mut Builder,
     frame: &Frame,
@@ -1404,18 +1466,24 @@ fn chamfer_span_ends(
     pitch: f64,
     name: &str,
     body: &str,
-) -> Result<(), PluginError> {
-    let mut edges: Vec<[f64; 3]> = Vec::new();
+) -> Result<(bool, bool), PluginError> {
     // An end that already has a chamfer cone is not chamfered again: the thread runs
-    // through that cone instead.
-    if start <= 1e-6 && over_low <= 1e-6 {
+    // through that cone instead. An end that is not free (the shaft stands on a base,
+    // the hole ends in a counterbore floor or a blind floor) has a concave corner
+    // there: chamfering it would cut a flared bevel into the face it stands on, so
+    // it stays square.
+    let chamfer_low = start <= 1e-6 && over_low <= 1e-6 && face.free_low;
+    let chamfer_high =
+        start + length >= face.height - 1e-6 && over_high <= 1e-6 && face.free_high;
+    let mut edges: Vec<[f64; 3]> = Vec::new();
+    if chamfer_low {
         edges.push(frame.p(0.0, radius));
     }
-    if start + length >= face.height - 1e-6 && over_high <= 1e-6 {
+    if chamfer_high {
         edges.push(frame.p(over_low + length, radius));
     }
     if edges.is_empty() {
-        return Ok(());
+        return Ok((false, false));
     }
     builder.call(
         "solid.chamfer",
@@ -1427,7 +1495,7 @@ fn chamfer_span_ends(
             "name": format!("{name} chamfer")
         }),
     )?;
-    Ok(())
+    Ok((chamfer_low, chamfer_high))
 }
 
 /// Thread an existing round shaft: cut the external groove into a cylindrical face of
@@ -1530,8 +1598,12 @@ fn build_shaft(params: &Value) -> Result<Value, PluginError> {
         )?;
     }
 
+    let mut chamfered_low = false;
+    let mut chamfered_high = false;
     if chamfer {
-        chamfer_span_ends(
+        // Only free (convex) ends are chamfered: the top of this shaft, not the
+        // shoulder where it stands on the base.
+        let ends = chamfer_span_ends(
             &mut builder,
             &frame,
             &face,
@@ -1544,6 +1616,8 @@ fn build_shaft(params: &Value) -> Result<Value, PluginError> {
             &name,
             &face.body,
         )?;
+        chamfered_low = ends.0;
+        chamfered_high = ends.1;
     }
 
     cut_groove(
@@ -1578,6 +1652,7 @@ fn build_shaft(params: &Value) -> Result<Value, PluginError> {
         "start": start,
         "thread_start": span_start,
         "chamfer_extension": { "low": over_low, "high": over_high },
+        "chamfered_ends": { "low": chamfered_low, "high": chamfered_high },
         "hand": if left_hand { "left" } else { "right" },
         "axis": frame.name,
         "body": face.body,
@@ -1692,9 +1767,13 @@ fn build_hole(params: &Value) -> Result<Value, PluginError> {
         )?;
     }
 
+    let mut chamfered_low = false;
+    let mut chamfered_high = false;
     if chamfer {
-        // After the ream or fill the mouth edge sits on the minor diameter.
-        chamfer_span_ends(
+        // After the ream or fill the mouth edge sits on the minor diameter. Only free
+        // (convex) ends are chamfered: an open hole mouth, not a counterbore floor or
+        // the floor of a blind hole.
+        let ends = chamfer_span_ends(
             &mut builder,
             &frame,
             &face,
@@ -1707,6 +1786,8 @@ fn build_hole(params: &Value) -> Result<Value, PluginError> {
             &name,
             &face.body,
         )?;
+        chamfered_low = ends.0;
+        chamfered_high = ends.1;
     }
 
     cut_groove(
@@ -1744,6 +1825,7 @@ fn build_hole(params: &Value) -> Result<Value, PluginError> {
         "thread_start": span_start,
         "chamfer_extension": { "low": over_low, "high": over_high },
         "chamfer_thread": { "low": cone_thread_low, "high": cone_thread_high },
+        "chamfered_ends": { "low": chamfered_low, "high": chamfered_high },
         "hand": if left_hand { "left" } else { "right" },
         "axis": frame.name,
         "body": face.body,

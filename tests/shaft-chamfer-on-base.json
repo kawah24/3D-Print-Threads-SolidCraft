@@ -1,0 +1,43 @@
+{
+  "entry": "shaft",
+  "design": "fixtures/shaft-on-base.sc",
+  "description": "M10x2.0 Clearance:0,4 on a \u00d810 x 24 shaft standing on a hex base with '45\u00b0 chamfer at the thread ends': only the free top end gets the 45\u00b0 lead-in cone (chamfered_ends high true, low false). The shoulder where the shaft meets the base is left square \u2014 the convex corner gets a lead-in, the concave shoulder edge is not chamfered into a flared skirt over the base top",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Boss"
+      }
+    ],
+    "diameter": 10,
+    "pitch": "2.0",
+    "clearance": "0.4",
+    "chamfer_ends": true,
+    "hand": "right"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M10x2.0",
+        "class": "Clearance:0,4",
+        "major_diameter": 9.675,
+        "minor_diameter": 8.925,
+        "turned_to_diameter": 9.675,
+        "chamfer_extension": {
+          "low": 0.0,
+          "high": 0.0
+        },
+        "chamfered_ends": {
+          "low": false,
+          "high": true
+        }
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 5138.781612023189
+      }
+    }
+  }
+}

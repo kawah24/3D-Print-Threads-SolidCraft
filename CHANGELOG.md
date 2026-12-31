@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.4
+
+- Fixed: the **45° chamfer at the thread ends** (“chamfer_ends” on Thread Existing Shaft, “chamfer_mouth” on Thread Existing Hole) is now cut only at a **free (convex) end** of the picked face: a shaft tip or an open hole mouth, where a plane of the body sits square on the end plane facing outward. Where the material widens past the end the corner is concave — a shaft standing on a base or block, a counterbore floor, the floor of a blind hole — and chamfering it cut a flared, partly blended skirt into the surrounding face (on the hex base the foot of the Ø10 shaft was widened past Ø10 onto the base top and the base was eaten by 0.4 mm³). Those ends now stay square: with M10x2.0 Clearance:0,4 on the Ø10×24 shaft on the hex base the thread gets the 45° lead-in cone at its free top end only and the base top is identical to the unchamfered result (volume 5138.781612023189, was 5139.192258647867). Both ends of a free shaft and both mouths of a through hole are still chamfered as before (shaft-chamfer unchanged, hole-chamfer unchanged).
+- The result JSON reports `chamfered_ends: {low, high}`: which ends actually received a chamfer.
+- Test: shaft-chamfer-on-base — the hex-base case above; 29 cases in total.
+
 ## 0.5.3
 
 - Fixed: **Thread Existing Shaft** no longer cuts a ring slot into the part around the
