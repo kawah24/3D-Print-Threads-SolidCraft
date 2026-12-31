@@ -1,0 +1,37 @@
+{
+  "entry": "shaft",
+  "design": "fixtures/shaft-on-base.sc",
+  "description": "M10x1.5 thread on a \u00d810 x 24 shaft standing on a hex base: the blank is turned down to \u00d89.80625 only over the shaft itself, so the base top stays untouched (no ring slot around the shaft foot) and the thread starts right at the base",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Boss"
+      }
+    ],
+    "diameter": 10,
+    "pitch": "1.5",
+    "clearance": "0.2",
+    "chamfer_ends": false,
+    "hand": "right"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "designation": "M10x1.5",
+        "type": "external",
+        "part": "existing shaft",
+        "class": "Clearance:0,2",
+        "major_diameter": 9.80625,
+        "shaft_diameter": 10.0,
+        "turned_to_diameter": 9.80625
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 5218.658899275402
+      }
+    }
+  }
+}

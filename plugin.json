@@ -1,7 +1,7 @@
 {
   "id": "solidcraft-3d-print-threads",
   "name": "3D Print Threads (XML)",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "min_host_version": "0.51.2",
   "description": "3D-print threads from the thread XML tables '3D printing 6-40mm' and '40-100mm' (M6 to M100, pitch 1.0 to 3.0 mm, Clearance:0,2 and Clearance:0,4): new threaded rods and hex/round nuts, and threads cut into existing shafts and holes.",
   "capabilities": [

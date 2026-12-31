@@ -569,8 +569,8 @@ fn cut_groove(
         "solid.cylinder",
         json!({
             "radius": r_big,
-            "height": length + 0.04,
-            "base": frame.p(-0.02, 0.0),
+            "height": length,
+            "base": frame.p(0.0, 0.0),
             "axis": frame.axis,
             "operation": "intersect",
             "targets": [&tool],
@@ -1481,23 +1481,23 @@ fn build_shaft(params: &Value) -> Result<Value, PluginError> {
     // the blank's own surface as the crest leaves the thread oversized and eats the
     // clearance class against the mating hole (a Ø10 blank with M10x1.5 leaves
     // 0.003 mm at the crest instead of 0.1). The material is removed with a ring
-    // tool (outer cylinder minus a bore at the major radius); the ring reaches past
-    // the face ends only where the span reaches them, so a partial span gets steps.
+    // tool (outer cylinder minus a bore at the major radius). The ring only wraps
+    // the blank's own skin: its outer radius clears the face radius by a hair, so it
+    // never reaches past the shaft into a base plate or collar around it (a wider
+    // ring cuts a circular slot around the shaft foot). It reaches past the span
+    // ends only where the span runs over a chamfer cone, so a partial span gets steps.
     let rmaj = profile.major / 2.0;
     let turned = r_face > rmaj + 1e-4;
     let blank = if turned { rmaj } else { r_face };
     if turned {
-        let ext_low = if over_low > 0.0 || start <= 1e-6 { 0.05 } else { 0.0 };
-        let ext_high = if over_high > 0.0 || start + length >= face.height - 1e-6 {
-            0.05
-        } else {
-            0.0
-        };
+        let ring_outer = r_face + 0.001;
+        let ext_low = if over_low > 0.0 { 0.05 } else { 0.0 };
+        let ext_high = if over_high > 0.0 { 0.05 } else { 0.0 };
         let ring_height = span_length + ext_low + ext_high;
         let ring = builder.call(
             "solid.cylinder",
             json!({
-                "radius": r_face + 1.0,
+                "radius": ring_outer,
                 "height": ring_height,
                 "base": frame.p(-ext_low, 0.0),
                 "axis": frame.axis,

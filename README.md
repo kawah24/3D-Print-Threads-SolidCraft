@@ -39,7 +39,7 @@ Every size from **M6 to M100** is available with the five pitches the XML files 
 | M10x1.5 on an existing Ø10 shaft | M10x1.5 in an existing ring's Ø9 hole | Partial thread (Start 5, Length 10) |
 |---|---|---|
 | ![M10x1.5 on an existing shaft](docs/shaft-m10x1_5.png) | ![M10x1.5 in an existing hole](docs/hole-m10x1_5.png) | ![Partial thread on a shaft](docs/shaft-partial.png) |
-| ![M10x2.5 cut into a Ø10.0 hole, filled down to the minor diameter](docs/hole-fill-m10x2_5.png) | ![M10x2.5 threaded through a 5 mm 45° countersink to Ø20](docs/hole-chamfer-big.png) | |
+| ![M10x2.5 cut into a Ø10.0 hole, filled down to the minor diameter](docs/hole-fill-m10x2_5.png) | ![M10x2.5 threaded through a 5 mm 45° countersink to Ø20](docs/hole-chamfer-big.png) | ![M10x1.5 on a shaft standing on a hex base — the base top stays intact](docs/shaft-on-base.png) |
 
 ## The thread family
 
@@ -114,6 +114,7 @@ Cuts an external thread into a round shaft you already have — any body in the 
 | **Hand** | Right- or left-hand, about the face's own axis. |
 
 The shaft must be a full cylindrical face between the thread's minor diameter and Ø (pitch diameter + 0.45 × pitch) — for M10x1.5 that is Ø 9.24 to Ø 10.20. A thicker shaft would leave no crest and is refused with the largest diameter it could take. Between the major diameter and that upper limit (Ø 9.81 to Ø 10.20 for M10x1.5) the blank is turned down to the table's major diameter over the threaded span first (`turn to major`), exactly like a real thread cut on a bar slightly oversize; a thinner shaft than the major diameter just gets a wider crest flat. The result reports `turned_to_diameter` (the diameter turned to, or null when the shaft was already at or below the major diameter).
+The turn-down only touches the shaft's own surface: a base, plate or collar the shaft stands on keeps its face intact, and the thread starts right at the shaft foot — the groove is trimmed exactly to the threaded span, so nothing is cut past its ends either.
 
 If the shaft was **chamfered before threading** (a chamfer cone joins the face at either end), the thread runs **through the chamfer** automatically: the threaded band is stretched over the cone, so the groove is cut into the chamfer the way a real thread ends. The cone's axial length is added at the end(s) the thread reaches; a `Start` or `Length` that stops inside the face is left as set. The result reports `chamfer_extension: {low, high}` and `thread_start` (negative when the low end was extended).
 

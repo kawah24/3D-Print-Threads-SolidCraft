@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.3
+
+- Fixed: **Thread Existing Shaft** no longer cuts a ring slot into the part around the
+  shaft. The turn-down ring added in 0.5.1 was 1 mm wider than the shaft radius, so a
+  base plate, hex or collar the shaft stood on got a 1 mm wide circular slot cut into
+  its face around the shaft. The ring now only wraps the shaft's own skin (outer
+  radius clears the picked face by 0.001 mm), so nothing outside the shaft is touched.
+- Fixed: the groove tool is trimmed exactly to the threaded span instead of 0.02 mm
+  past each end, so it no longer scratches a shoulder the thread starts at. On a
+  partial span this also drops the small runout notch the old 0.02 mm overshoot left
+  in the wider shaft surface beside the band (shaft-partial volume 2283.819665994847,
+  was 2283.5600294288474); threads on whole shafts are unchanged.
+- Test: shaft-on-base — M10x1.5 on a Ø10×24 shaft standing on a hex base; volume
+  5218.658899275402 = hex base + the same thread on a free Ø10×24 shaft, so the base
+  top is untouched. 28 cases in total.
+
 ## 0.5.2
 
 - Renamed the plugin to **3D Print Threads (XML)**; the README, manifest descriptions and
