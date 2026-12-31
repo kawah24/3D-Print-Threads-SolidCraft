@@ -722,7 +722,7 @@ fn build_rod(params: &Value) -> Result<Value, PluginError> {
             "solid.chamfer",
             json!({
                 "edges": [frame.p(0.0, rmaj), frame.p(length, rmaj)],
-                "distance": thread_table::flank_depth(pitch),
+                "distance": thread_table::lead_chamfer(pitch),
                 "tangent_chain": false,
                 "body": &body,
                 "name": format!("{name} chamfer")
@@ -889,7 +889,7 @@ fn build_nut(params: &Value) -> Result<Value, PluginError> {
             "solid.chamfer",
             json!({
                 "edges": [frame.p(0.0, rmin), frame.p(height, rmin)],
-                "distance": thread_table::flank_depth(pitch),
+                "distance": thread_table::lead_chamfer(pitch),
                 "tangent_chain": false,
                 "body": &body,
                 "name": format!("{name} chamfer")
@@ -1489,7 +1489,7 @@ fn chamfer_span_ends(
         "solid.chamfer",
         json!({
             "edges": edges,
-            "distance": thread_table::flank_depth(pitch),
+            "distance": thread_table::lead_chamfer(pitch),
             "tangent_chain": false,
             "body": body,
             "name": format!("{name} chamfer")

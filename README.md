@@ -81,7 +81,7 @@ Creates a new body at the origin with the exact external-thread diameters.
 | **Pitch** | 1.0, 1.5, 2.0, 2.5 or 3.0 mm. |
 | **Clearance class** | 0.2 mm (`Clearance:0,2`) or 0.4 mm (`Clearance:0,4`). |
 | **Length** | Overall length along the axis (at least one pitch). |
-| **45° chamfer at both ends** | Lead-in chamfer equal to one thread depth at each end; turn off for square ends. |
+| **45° chamfer at both ends** | Lead-in chamfer of half a pitch at each end (45°, deep enough to clear the first thread crests); turn off for square ends. |
 | **Hand** | Right-hand (standard) or left-hand. |
 | **Axis** | Z (upright, ready to print), X or Y, growing from the origin. |
 
@@ -96,7 +96,7 @@ Creates a new nut body at the origin with the exact internal-thread diameters.
 | **Height** | Thickness along the axis (at least one pitch). |
 | **Width across flats** | Hex only. Empty = automatic ISO 4032-style size for the diameter (16 mm for M10, 10 mm for M6, …); non-standard sizes interpolate and round. |
 | **Outside diameter** | Round only. Empty = nominal diameter + 6 mm. |
-| **45° chamfer at the thread mouth** | Countersink lead-in at both hole mouths, one thread depth. |
+| **45° chamfer at the thread mouth** | Countersink lead-in at both hole mouths, half a pitch (45°); turn off for square mouths. |
 | **Hand**, **Axis** | As for the rod. |
 
 ### Thread Existing Shaft
@@ -111,7 +111,7 @@ Cuts an external thread into a round shaft you already have — any body in the 
 | **Diameter**, **Pitch**, **Clearance class** | The thread to cut, as for the rod. The crest is the table's external major diameter: a Ø10 shaft with M10x1.5 is turned down to Ø9.80625 over the threaded span, then threaded, so it mates with a Clearance:0,2 hole with 0.1 mm on every flank and at the crest. |
 | **Start** | Distance from the near end of the picked face to where the thread starts (default 0, the face's own end). |
 | **Length** | Length of the threaded band; leave empty to thread the whole face. |
-| **45° chamfer at the thread ends** | Chamfers the existing round edge where the threaded band reaches the end of the face. Off by default. An end that already has a chamfer cone is not chamfered again: the thread runs through that cone. Only a free (convex) end is chamfered — a shaft tip or an open hole mouth; where the material widens past the end (a shaft standing on a base, a blind hole's floor) the corner is concave and stays square, so nothing is cut into the base. The result reports `chamfered_ends: {low, high}`. |
+| **45° chamfer at the thread ends** | Chamfers the existing round edge where the threaded band reaches the end of the face — half a pitch, 45°. Off by default. An end that already has a chamfer cone is not chamfered again: the thread runs through that cone. Only a free (convex) end is chamfered — a shaft tip or an open hole mouth; where the material widens past the end (a shaft standing on a base, a blind hole's floor) the corner is concave and stays square, so nothing is cut into the base. The result reports `chamfered_ends: {low, high}`. |
 | **Hand** | Right- or left-hand, about the face's own axis. |
 
 The shaft must be a full cylindrical face between the thread's minor diameter and Ø (pitch diameter + 0.45 × pitch) — for M10x1.5 that is Ø 9.24 to Ø 10.20. A thicker shaft would leave no crest and is refused with the largest diameter it could take. Between the major diameter and that upper limit (Ø 9.81 to Ø 10.20 for M10x1.5) the blank is turned down to the table's major diameter over the threaded span first (`turn to major`), exactly like a real thread cut on a bar slightly oversize; a thinner shaft than the major diameter just gets a wider crest flat. The result reports `turned_to_diameter` (the diameter turned to, or null when the shaft was already at or below the major diameter).
@@ -128,7 +128,7 @@ Cuts an internal thread into a round hole of an existing body.
 | **Hole face** | Click the round wall of the hole in the viewport. The axis, centre and the hole's actual diameter come from that face. |
 | **Diameter**, **Pitch**, **Clearance class** | The thread to cut, as for the nut. |
 | **Start**, **Length** | The threaded band along the face; empty Length threads the whole face. |
-| **45° chamfer at the hole mouth** | Countersinks the existing round edge where the threaded band reaches the end of the face. Off by default. A mouth that already has a chamfer cone is not chamfered again: the cone is filled back to a blank and the thread runs straight through it to the mouth face. Only an open mouth is countersunk — a counterbore floor or a blind hole's floor stays square. The result reports `chamfered_ends: {low, high}`. |
+| **45° chamfer at the hole mouth** | Countersinks the existing round edge where the threaded band reaches the end of the face — half a pitch, 45°. Off by default. A mouth that already has a chamfer cone is not chamfered again: the cone is filled back to a blank and the thread runs straight through it to the mouth face. Only an open mouth is countersunk — a counterbore floor or a blind hole's floor stays square. The result reports `chamfered_ends: {low, high}`. |
 | **Hand** | Right- or left-hand, about the hole's own axis. |
 
 The hole is brought to the thread's minor diameter automatically — the nut crest always lands on the table's minor diameter (Ø 9.44375 for M10x1.5). A hole **smaller** than the minor diameter is reamed up to it (a `bore` feature over the threaded band) — exactly what a tap does. A hole **larger** than the minor diameter, up to the thread's nominal diameter, is filled down to it: a cylinder reaching 0.2 mm into the hole's wall is joined over the threaded band (`fill to minor`), then the bore is re-cut to the minor diameter. A hole **larger than the nominal diameter** cannot be threaded with that size (the thread would be smaller than the hole) and is refused with a message to pick a larger thread size at least as big as the hole.

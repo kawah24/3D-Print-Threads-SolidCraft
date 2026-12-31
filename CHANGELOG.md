@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.5
+
+- Change: the 45° chamfer at the thread ends (Threaded Rod `chamfer_ends`, Hex or Round Nut `chamfer_mouth`, Thread Existing Shaft `chamfer_ends`, Thread Existing Hole `chamfer_mouth`) is now **half a pitch** long instead of one thread depth (3P/16). On a 2 mm pitch the 45° lead-in is 1.0 mm along and out from the corner instead of 0.375 mm (2.7×; for M10x2.0 the end face is Ø7.675 instead of Ø8.925), so it clears the first thread crests with a clearly visible bevel. New helper `thread_table::lead_chamfer(pitch) = pitch / 2`; the old `flank_depth` is gone. The free-end rule from 0.5.4 is unchanged.
+- Tests updated for the deeper chamfer: hole-chamfer 6313.106912195025, rod-name-clash 2913.329696516751, shaft-chamfer 2127.9315331193, shaft-chamfer-on-base 5130.154376240388; 29/29 pass. Docs pngs rod-m10x1_5, nut-hex-m10x1_5, nut-round-m20x2_5 and shaft-chamfer-on-base regenerated.
+
 ## 0.5.4
 
 - Fixed: the **45° chamfer at the thread ends** (“chamfer_ends” on Thread Existing Shaft, “chamfer_mouth” on Thread Existing Hole) is now cut only at a **free (convex) end** of the picked face: a shaft tip or an open hole mouth, where a plane of the body sits square on the end plane facing outward. Where the material widens past the end the corner is concave — a shaft standing on a base or block, a counterbore floor, the floor of a blind hole — and chamfering it cut a flared, partly blended skirt into the surrounding face (on the hex base the foot of the Ø10 shaft was widened past Ø10 onto the base top and the base was eaten by 0.4 mm³). Those ends now stay square: with M10x2.0 Clearance:0,4 on the Ø10×24 shaft on the hex base the thread gets the 45° lead-in cone at its free top end only and the base top is identical to the unchamfered result (volume 5138.781612023189, was 5139.192258647867). Both ends of a free shaft and both mouths of a through hole are still chamfered as before (shaft-chamfer unchanged, hole-chamfer unchanged).

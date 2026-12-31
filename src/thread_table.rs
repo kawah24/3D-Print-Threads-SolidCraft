@@ -528,9 +528,11 @@ pub fn clearance_index(clearance: f64) -> Option<usize> {
     CLEARANCES.iter().position(|c| (c - clearance).abs() < 1e-9)
 }
 
-/// Depth of the thread flank on each side of the pitch line, in mm (0.1875 P).
-pub fn flank_depth(pitch: f64) -> f64 {
-    pitch * 3.0 / 16.0
+/// 45° lead-in chamfer at a thread end or a hole mouth, in mm: half a pitch along
+/// and out from the corner. That is 8/3 of the thread depth (0.375 P), so the cone
+/// clears the first thread crests with a visible bevel instead of just skimming them.
+pub fn lead_chamfer(pitch: f64) -> f64 {
+    pitch * 0.5
 }
 
 #[cfg(test)]
